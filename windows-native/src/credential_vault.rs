@@ -6,8 +6,10 @@ const CRED_TYPE_GENERIC: u32 = 1;
 const CRED_PERSIST_LOCAL_MACHINE: u32 = 2;
 const ERROR_NOT_FOUND: u32 = 1168;
 const CRED_MAX_CREDENTIAL_BLOB_SIZE: usize = 5 * 512;
-const TARGET_PREFIX: &str = "Connacri/Appointment/Supabase/refresh-token";
-const ACTIVE_USER_PREFIX: &str = "Connacri/Appointment/Supabase/active-user-id";
+const TARGET_PREFIX: &str = "Forslog/Appointment/Supabase/refresh-token";
+const ACTIVE_USER_PREFIX: &str = "Forslog/Appointment/Supabase/active-user-id";
+const LEGACY_TARGET_PREFIX: &str = "Connacri/Appointment/Supabase/refresh-token";
+const LEGACY_ACTIVE_USER_PREFIX: &str = "Connacri/Appointment/Supabase/active-user-id";
 
 #[repr(C)]
 #[derive(Default)]
@@ -65,11 +67,14 @@ pub fn store_refresh_token(
     write_credential(
         &target,
         validate_blob(refresh_token.as_bytes(), "refresh token")?,
-    )
+    )?;
+    let _ = delete_credential(&legacy_credential_target(project_scope, user_id)?);
+    Ok(())
 }
 pub fn read_refresh_token(project_scope: &str, user_id: &str) -> Result<Option<String>, String> {
     let target = credential_target(project_scope, user_id)?;
-    let Some(bytes) = read_credential(&target)? else {
+    let legacy_target = legacy_credential_target(project_scope, user_id)?;
+    let Some(bytes) = read_credential_with_legacy_migration(&target, &legacy_target)? else {
         return Ok(None);
     };
     let token = String::from_utf8(bytes)
@@ -78,17 +83,21 @@ pub fn read_refresh_token(project_scope: &str, user_id: &str) -> Result<Option<S
     Ok(Some(token))
 }
 pub fn delete_refresh_token(project_scope: &str, user_id: &str) -> Result<(), String> {
-    delete_credential(&credential_target(project_scope, user_id)?)
+    delete_credential(&credential_target(project_scope, user_id)?)?;
+    delete_credential(&legacy_credential_target(project_scope, user_id)?)
 }
 
 /// Stores only the non-secret UUID of the account selected for session restoration.
 pub fn store_active_user_id(project_scope: &str, user_id: &str) -> Result<(), String> {
     let normalized = normalize_user_id(user_id)?;
-    write_credential(&active_user_target(project_scope)?, normalized.as_bytes())
+    write_credential(&active_user_target(project_scope)?, normalized.as_bytes())?;
+    let _ = delete_credential(&legacy_active_user_target(project_scope)?);
+    Ok(())
 }
 pub fn read_active_user_id(project_scope: &str) -> Result<Option<String>, String> {
     let target = active_user_target(project_scope)?;
-    let Some(bytes) = read_credential(&target)? else {
+    let legacy_target = legacy_active_user_target(project_scope)?;
+    let Some(bytes) = read_credential_with_legacy_migration(&target, &legacy_target)? else {
         return Ok(None);
     };
     let value = String::from_utf8(bytes)
@@ -96,7 +105,8 @@ pub fn read_active_user_id(project_scope: &str) -> Result<Option<String>, String
     normalize_user_id(&value).map(Some)
 }
 pub fn delete_active_user_id(project_scope: &str) -> Result<(), String> {
-    delete_credential(&active_user_target(project_scope)?)
+    delete_credential(&active_user_target(project_scope)?)?;
+    delete_credential(&legacy_active_user_target(project_scope)?)
 }
 
 fn write_credential(target: &str, bytes: &[u8]) -> Result<(), String> {
@@ -175,6 +185,34 @@ fn active_user_target(project_scope: &str) -> Result<String, String> {
     validate_project_scope(project_scope)?;
     Ok(format!("{ACTIVE_USER_PREFIX}/{project_scope}"))
 }
+fn legacy_credential_target(project_scope: &str, user_id: &str) -> Result<String, String> {
+    validate_project_scope(project_scope)?;
+    Ok(format!(
+        "{LEGACY_TARGET_PREFIX}/{project_scope}/{}",
+        normalize_user_id(user_id)?
+    ))
+}
+fn legacy_active_user_target(project_scope: &str) -> Result<String, String> {
+    validate_project_scope(project_scope)?;
+    Ok(format!("{LEGACY_ACTIVE_USER_PREFIX}/{project_scope}"))
+}
+/// Reads the current credential, then transparently migrates a credential written
+/// by a release that used the legacy publisher name.
+fn read_credential_with_legacy_migration(
+    target: &str,
+    legacy_target: &str,
+) -> Result<Option<Vec<u8>>, String> {
+    if let Some(bytes) = read_credential(target)? {
+        return Ok(Some(bytes));
+    }
+    let Some(bytes) = read_credential(legacy_target)? else {
+        return Ok(None);
+    };
+    if write_credential(target, &bytes).is_ok() {
+        let _ = delete_credential(legacy_target);
+    }
+    Ok(Some(bytes))
+}
 fn validate_project_scope(project_scope: &str) -> Result<(), String> {
     if project_scope.len() != 16
         || !project_scope
@@ -211,11 +249,22 @@ mod tests {
     fn credential_target_is_scoped_by_project_and_user_uuid() {
         assert_eq!(
             credential_target("0123456789abcdef", USER_ID).unwrap(),
-            "Connacri/Appointment/Supabase/refresh-token/0123456789abcdef/a1b2c3d4-e5f6-47a8-9012-1234567890ab"
+            "Forslog/Appointment/Supabase/refresh-token/0123456789abcdef/a1b2c3d4-e5f6-47a8-9012-1234567890ab"
         );
         assert_ne!(
             credential_target("fedcba9876543210", USER_ID).unwrap(),
             credential_target("0123456789abcdef", USER_ID).unwrap()
+        );
+    }
+    #[test]
+    fn legacy_credential_targets_stay_readable_for_migration() {
+        assert_eq!(
+            legacy_credential_target("0123456789abcdef", USER_ID).unwrap(),
+            "Connacri/Appointment/Supabase/refresh-token/0123456789abcdef/a1b2c3d4-e5f6-47a8-9012-1234567890ab"
+        );
+        assert_eq!(
+            legacy_active_user_target("0123456789abcdef").unwrap(),
+            "Connacri/Appointment/Supabase/active-user-id/0123456789abcdef"
         );
     }
     #[test]

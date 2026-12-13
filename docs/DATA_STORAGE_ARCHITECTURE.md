@@ -7,7 +7,7 @@ Appointment PMS ne partage pas physiquement le même fichier de base entre navig
 | Cible | Stockage local | Portée |
 |---|---|---|
 | Web / PWA / Android WebView | IndexedDB, base `OmniBook_ObjectBox_Store` | Isolé par origine et profil navigateur |
-| Exécutable Windows Native | SQLite `%LOCALAPPDATA%\Connacri\Appointment\appointment.sqlite3` | Isolé par compte Windows |
+| Exécutable Windows Native | SQLite `%LOCALAPPDATA%\Forslog\Appointment\appointment.sqlite3` | Isolé par compte Windows |
 | Cloud | Supabase PostgreSQL | Données du workspace authentifié, protégées par RLS |
 
 Un navigateur, un autre navigateur, un autre profil, une autre origine ou un autre appareil possède donc un stockage local différent. Installer l'EXE Windows ne copie pas la base IndexedDB du navigateur. La synchronisation Supabase est le mécanisme de réplication entre ces stockages ; ce n'est pas un accès direct au même fichier.

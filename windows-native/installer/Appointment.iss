@@ -2,7 +2,7 @@
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
-#define AppPublisher "Connacri"
+#define AppPublisher "Forslog"
 #define AppExeName "appointment-pms-native.exe"
 
 [Setup]

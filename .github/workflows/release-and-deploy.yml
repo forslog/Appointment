@@ -419,7 +419,7 @@ jobs:
             "Independent Rust/Win32 executable. No WebView2, Edge, Chrome, Electron or Node runtime.",
             "Standard install: Appointment-PMS-Setup-v$version.exe.",
             "If Setup reports Error 5 while creating an IS-*.tmp directory, extract this ZIP and run Install-Portable.ps1. This fallback does not use the Inno Setup bootstrapper temporary directory.",
-            "The portable installer copies only the executable. It preserves user data under %LOCALAPPDATA%\Connacri\Appointment.",
+            "The portable installer copies only the executable. It preserves user data under %LOCALAPPDATA%\Forslog\Appointment.",
             "Release version: $version",
             "Source commit: ${{ github.sha }}"
           ) | Set-Content -Encoding utf8 (Join-Path $stage "README.txt")

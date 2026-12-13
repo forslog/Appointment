@@ -148,7 +148,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-white">S.M. RAMZI GUEDOUAR</h2>
-                <span className="text-xs text-slate-400 font-mono">(Connacri)</span>
+                <span className="text-xs text-slate-400 font-mono">(Forslog)</span>
               </div>
               <p className="text-xs text-cyan-400 font-medium">
                 {language === 'fr'
@@ -219,27 +219,14 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               </h3>
               <div className="space-y-2 text-xs">
                 <a
-                  href="https://connacri.github.io/CV/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-200 transition-colors"
-                >
-                  <span className="flex items-center gap-2">
-                    <Globe size={14} className="text-cyan-400" />
-                    <span className="font-semibold">Curriculum Vitae Interactif</span>
-                  </span>
-                  <ExternalLink size={12} className="text-slate-400" />
-                </a>
-
-                <a
-                  href="https://github.com/Connacri"
+                  href="https://github.com/forslog"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-200 transition-colors"
                 >
                   <span className="flex items-center gap-2">
                     <Github size={14} className="text-cyan-400" />
-                    <span className="font-semibold">github.com/Connacri</span>
+                    <span className="font-semibold">github.com/forslog</span>
                   </span>
                   <ExternalLink size={12} className="text-slate-400" />
                 </a>

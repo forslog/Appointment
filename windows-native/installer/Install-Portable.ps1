@@ -34,7 +34,7 @@ if (Test-Path -LiteralPath $startMenuDirectory -PathType Container) {
 
 Write-Host "Appointment PMS installed for the current Windows user:"
 Write-Host $targetExecutable
-Write-Host "User data remains in %LOCALAPPDATA%\Connacri\Appointment."
+Write-Host "User data remains in %LOCALAPPDATA%\Forslog\Appointment."
 $launch = Read-Host 'Launch Appointment PMS now? [Y/n]'
 if ([string]::IsNullOrWhiteSpace($launch) -or $launch -match '^(y|yes|o|oui)$') {
     Start-Process -FilePath $targetExecutable -WorkingDirectory $installDirectory

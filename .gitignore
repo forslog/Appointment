@@ -23,6 +23,9 @@ tools/re-proUSB/local.env
 # Supabase CLI local state
 supabase/.temp/
 
+# Rust build output (Windows native)
+windows-native/target/
+
 # Agent skills installed locally with `npx skills add` (third-party content, not project source)
 .agents/
 skills-lock.json
