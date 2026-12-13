@@ -76,7 +76,7 @@ Ne jamais committer de keystore, `.env`, JSON de service account ou mot de passe
 1. `gh run watch <run_id> --exit-status`
 2. Vérifier que les jobs qualité, Android signé, Windows Rust natif et publication sont verts et que la release contient les artefacts versionnés.
 3. Le job Pages compare automatiquement l'asset `assets/index-*.js` servi par
-   `https://connacri.github.io/Appointment/` avec celui du build (10 minutes de réessais pour la
+   `https://forslog.github.io/Appointment/` avec celui du build (10 minutes de réessais pour la
    propagation CDN) : un site resté sur l'ancien build fait échouer le run.
 4. Vérifier `/`, `/privacy/`, `/delete-account/` et leurs variantes `fr/`, `en/`, `ar/` en HTTP 200.
 5. En cas d'échec : lire `gh run view <run_id> --log-failed`, corriger la cause racine, pousser un nouveau commit.

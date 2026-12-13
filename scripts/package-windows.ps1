@@ -46,7 +46,7 @@ namespace AppointmentPms {
                 if (!File.Exists(indexPath)) {
                     indexPath = Path.Combine(appDir, "index.html");
                 }
-                string url = File.Exists(indexPath) ? new Uri(indexPath).AbsoluteUri : "https://connacri.github.io/Appointment/";
+                string url = File.Exists(indexPath) ? new Uri(indexPath).AbsoluteUri : "https://forslog.github.io/Appointment/";
 
                 ProcessStartInfo psi = new ProcessStartInfo {
                     FileName = "msedge.exe",

@@ -1,7 +1,7 @@
 # OmniBook — Spécification technique des installations, réservations spécialisées et contrôle d'accès
 
 **Statut :** spécification cible validée — décisions de périmètre du 4 novembre 2026  
-**Dépôt :** Connacri/Appointment — branche main  
+**Dépôt :** forslog/Appointment — branche main  
 **Backend :** Supabase PostgreSQL 17, projet `vkmgakmujipnpjlawjqm`  
 **Architecture :** React/Vite, IndexedDB offline-first, Supabase PostgreSQL/RLS
 

@@ -25,7 +25,7 @@ Une donnée visible sur un terminal n'est pas nécessairement disponible sur les
 ### 2.1 Web — installation la plus simple
 
 1. Ouvrez Chrome ou Edge à jour.
-2. Accédez à https://connacri.github.io/Appointment/.
+2. Accédez à https://forslog.github.io/Appointment/.
 3. Attendez le chargement complet.
 4. Sélectionnez la langue si nécessaire.
 5. Effectuez la configuration initiale de l'établissement.
@@ -37,7 +37,7 @@ Attention : les données locales du navigateur peuvent être perdues si vous eff
 
 ### 2.2 Android
 
-1. Ouvrez https://github.com/Connacri/Appointment/releases.
+1. Ouvrez https://github.com/forslog/Appointment/releases.
 2. Choisissez la dernière version publiée.
 3. Téléchargez l'APK officiel, nommé Appointment-PMS-vX.Y.Z.apk dans une release versionnée.
 4. Si Android le demande, autorisez temporairement l'installation depuis cette source.
@@ -48,7 +48,7 @@ Le fichier AAB, nommé Appointment-PMS-vX.Y.Z.aab, est destiné à la distributi
 
 ### 2.3 Windows
 
-1. Ouvrez la page officielle des Releases : https://github.com/Connacri/Appointment/releases.
+1. Ouvrez la page officielle des Releases : https://github.com/forslog/Appointment/releases.
 2. Téléchargez l'installateur Windows publié, nommé Appointment-PMS-Setup-vX.Y.Z.exe.
 3. Vous pouvez également télécharger Appointment-PMS-Windows-Native-vX.Y.Z.zip, qui contient l'installateur et l'exécutable natif appointment-pms-native.exe.
 4. Vérifiez que le fichier provient du dépôt officiel.
@@ -623,9 +623,9 @@ Pour l'état technique : [contrat de données et règles P2P](./DATA_CONTRACT.md
 
 ## 22. Liens utiles
 
-- [Application Web](https://connacri.github.io/Appointment/)
-- [Téléchargements officiels](https://github.com/Connacri/Appointment/releases)
-- [Dépôt et signalement de problèmes](https://github.com/Connacri/Appointment)
+- [Application Web](https://forslog.github.io/Appointment/)
+- [Téléchargements officiels](https://github.com/forslog/Appointment/releases)
+- [Dépôt et signalement de problèmes](https://github.com/forslog/Appointment)
 - [Tutoriel d'import CardLock.mdb](./PROUSB_MDB_IMPORT_GUIDE.md)
 - [Analyse CardLock](./CARDLOCK_DATABASE_ANALYSIS.md)
 - [Guide des cartes](../README_CARDS.md)
